@@ -16,6 +16,12 @@
 3. 빌드 때 들어가는 값이므로 **Deployments → 최신 Production 배포의 "…" → Retry deployment**로 다시 배포한다.
 4. 배포가 끝나면 그 값을 보여 주는 모든 페이지(언어별 포함)에서 새 값이 있고 옛 값이 0개인지 확인한다. 기다리는 방법은 SKILL.md 6단계 "배포 기다리기"를 따른다.
 
+## 계정 상태 먼저 보기
+
+- `npx wrangler@latest whoami`: 이 컴퓨터의 wrangler가 로그인되어 있는지(권한 목록이 나오면 로그인됨). 대시보드 로그인(브라우저 세션)과는 별개다.
+- `npx wrangler@latest pages project list`: 기존 프로젝트와 **Git Provider** 열(Yes = Git 연결). 같은 계정에 Git 연결 프로젝트가 있으면 Cloudflare GitHub 앱은 이미 설치된 것이고, 새 저장소만 접근 허용에 추가하면 된다.
+- `gh api /user/installations`는 GitHub CLI 토큰으로는 403이 나서 앱의 저장소 접근 범위를 볼 수 없다. 저장소가 Cloudflare 목록에 보이는지로 확인한다.
+
 ## A. 대시보드에서 Git 연결 (기본)
 
 역할 분담: Cloudflare 가입·로그인, GitHub 앱 설치와 저장소 접근 허용(OAuth 승인)은 사용자가 한다. 그 뒤의 프로젝트 생성·빌드 설정 입력, 연결된 뒤의 설정 변경(환경 변수, 다시 배포)은 사용자가 맡기면 로그인된 Claude in Chrome으로 대신할 수 있다. 사용자가 직접 하겠다면 아래 내용을 채워서 안내한다.
@@ -37,6 +43,8 @@
    | Framework preset | None | Astro (또는 None) | None | None |
    | Build command | `npm run build` | `npm run build` | `npm run build` | `sh tools/build_site.sh` (화이트리스트 복사) |
    | Build output directory | `out` | `dist` | `dist` (`build.outDir`) | `dist` |
+
+   **사이트가 저장소의 하위 폴더에 있을 때**(예: `web/`에 Next.js, 나머지 폴더는 서버·도구) **Root directory**(Build settings 아래 "Root directory (advanced)")에 그 폴더를 넣는다. 빌드 명령과 결과 폴더는 그 폴더 기준이다(`npm run build`, `out`). 비워 두면 저장소 루트에서 `npm run build`를 찾다 실패한다. `DEPLOY.md` 표에도 Root directory 행을 남긴다.
 
    preset은 빌드 명령과 결과 폴더를 채워 주는 편의 기능일 뿐이라, None으로 두고 직접 넣어도 결과는 같다. 빌드 없는 사이트에서 빌드 명령을 비우고 출력 폴더를 `/`로 두면 저장소 전체가 공개되므로 그렇게 하지 않는다([plain-html.md](plain-html.md)).
 

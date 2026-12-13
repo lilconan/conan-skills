@@ -2,7 +2,7 @@
 name: deploy-cloudflare
 description: 브라우저에서 처리하는 정적 웹 서비스(Next.js 정적 내보내기, Astro, Vite, 빌드 없는 일반 HTML 사이트)를 GitHub 비공개 저장소와 Cloudflare Pages로 배포하고, 배포 전후를 점검하는 스킬. 배포 전 점검(정적 빌드, 파일 수·25MB 한도, 사이트 주소 환경 변수), 애드센스·GA4 준비(정책 페이지, robots·sitemap·ads.txt, 동의 기본값), 캐시 헤더(_headers), GitHub push, Cloudflare 연결(대시보드 Git 연결 또는 wrangler), 배포 후 확인(실제 주소 응답, 헤더, 서치 콘솔)까지 다룬다. 사용자가 "배포", "배포 점검", "출시", "Cloudflare", "pages.dev", "사이트 올리기", "애드센스 신청 전 점검", "_headers", "wrangler", "환경 변수 바꿨어", "Retry deployment", "공유 카드", "og 이미지", "외부 지시서", "포트폴리오 배포", "정적 HTML 올리기", "저장소가 Cloudflare에 안 보여"를 말하거나, 새 정적 사이트를 공개하려 할 때, 배포 후 사이트가 제대로 뜨는지 확인하려 할 때는 직접 언급하지 않아도 반드시 이 스킬을 쓴다.
 metadata:
-  version: 0.4.0
+  version: 0.4.1
   updated: 2026-11-22
 ---
 
@@ -39,6 +39,7 @@ metadata:
    - Vite: `vite.config.*`의 `build.outDir`(기본 `dist/`)를 확인한다. 사이트맵·robots를 직접 만들어야 하는 경우가 많다. [references/vite.md](references/vite.md)를 읽는다.
    - **빌드 없는 일반 HTML(`package.json`이 없음):** 저장소 루트를 결과 폴더로 쓰지 않는다. 비공개 저장소라도 결과 폴더의 파일은 모두 사이트 주소로 열리므로, 루트를 내보내면 `tools/`, `reports/`, `.claude/`, `DEPLOY.md` 같은 작업 파일까지 공개된다. 공개할 파일만 `dist/`로 복사하는 화이트리스트 스크립트를 두고 그 스크립트를 빌드 명령으로 쓴다. [references/plain-html.md](references/plain-html.md)를 읽는다.
    - 그 밖의 프레임워크: 정적 결과 폴더와 사이트 주소를 넣는 방법만 찾으면 같은 순서로 진행할 수 있다.
+   - **사이트가 저장소의 하위 폴더에 있으면**(예: `web/`은 사이트, `worker/`는 서버) 그 폴더만 배포한다. 점검·빌드는 그 폴더에서 하고, Cloudflare에는 Root directory로 그 폴더를 넣는다([references/cloudflare.md](references/cloudflare.md)).
 6. 프로젝트의 `DEPLOY.md`, `CLAUDE.md`, `README.md`에서 배포 관련 내용(프로젝트 이름, 주소, 환경 변수, 예외 사항)을 읽는다. `DEPLOY.md`가 없으면 마지막에 [references/deploy-md-template.md](references/deploy-md-template.md)로 만들어 주겠다고 제안한다. 프로젝트마다 다른 값은 스킬이 아니라 그 프로젝트의 `DEPLOY.md`에 남겨야 다음 배포 때 다시 조사하지 않아도 된다.
 7. `git remote -v`와 `gh repo view --json visibility`로 저장소 연결 상태를 확인한다.
 

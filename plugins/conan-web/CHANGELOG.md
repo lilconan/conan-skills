@@ -1,5 +1,16 @@
 # conan-web 변경 기록
 
+## 0.6.5 (2026-12-13)
+
+근거: 2026-12-13 FRAMEUP(`~/video_upscale`, Next.js 16, 사이트가 저장소의 `web/` 하위 폴더)을 처음 배포하며 겪은 문제.
+
+- `deploy-cloudflare` 0.4.1
+  - `references/nextjs.md`: create-next-app 16 기본값(`cacheComponents`·`partialPrefetching`)은 정적 내보내기에서 빼고, 켠 채 `new Date()`를 쓰면 오류가 남. 기본 favicon(Next.js 로고) 교체. `opengraph-image` 라우트는 확장자 없는 파일이 되므로 SVG를 `resvg-py`로 그린 `public/og.png`를 씀(한글 글꼴도 나옴). 아이콘도 같은 방법(`make-icons.py`). onnxruntime-web 1.31의 wasm은 29.5MB로 25MiB를 넘어 1.20.1 고정. Turbopack에서는 `turbopackIgnore` 주석도 함께 씀.
+  - `references/cloudflare.md`: 사이트가 하위 폴더면 Root directory를 넣음. `wrangler whoami`·`pages project list`(Git Provider 열)로 계정 상태를 먼저 봄. `gh api /user/installations`는 403이라 앱 접근 범위를 볼 수 없음.
+  - `references/deploy-md-template.md`: Root directory 행.
+  - `SKILL.md` 0단계: 하위 폴더 사이트는 그 폴더만 점검·배포.
+  - `scripts/check_output.py`: 홈 HTML의 `<link rel="apple-touch-icon">`·`<link rel="manifest">`가 가리키는 파일이 있으면 통과(Next.js `app/apple-icon.png` 오탐 해결). PixelUp 결과물로 회귀 확인.
+
 ## 0.6.4 (2026-11-26)
 
 근거: 같은 날 PixelUp·SongToBars에도 내부 트래픽을 적용하다 SongToBars에서 3주 전 만든 규칙이 게시되지 않은 채 남아 있던 것을 발견함.

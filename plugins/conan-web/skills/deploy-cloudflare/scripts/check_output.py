@@ -387,12 +387,26 @@ def main() -> int:
         else:
             add("메타", "공유 이미지", "통과", "모든 페이지에 og:image·twitter:image")
 
+    # A <link> on the home page may name the file differently (Next.js app/apple-icon.png
+    # becomes /apple-icon.png?<hash>), so a linked file that exists counts too.
+    home = read(os.path.join(root, "index.html"))
+
+    def linked(rel: str) -> bool:
+        for tag in re.findall(r"<link\b[^>]*>", home):
+            if not re.search(rf'rel="{rel}"', tag):
+                continue
+            m = re.search(r'href="([^"]+)"', tag)
+            if m and m.group(1).split("?")[0].lstrip("/") in names:
+                return True
+        return False
+
     icons = {
         "favicon.ico": "favicon.ico" in names,
-        "apple-touch-icon.png": "apple-touch-icon.png" in names,
+        "apple-touch-icon.png": "apple-touch-icon.png" in names or linked("apple-touch-icon"),
         "manifest": bool(
             {"manifest.json", "manifest.webmanifest", "site.webmanifest"} & names
-        ),
+        )
+        or linked("manifest"),
     }
     absent = [k for k, ok in icons.items() if not ok]
     add(

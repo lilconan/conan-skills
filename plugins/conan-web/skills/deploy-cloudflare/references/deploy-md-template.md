@@ -11,6 +11,7 @@
 | GitHub | `<owner>/<repo>` (비공개), 브랜치 `main` |
 | Cloudflare Pages 프로젝트 | `<project>` (Git 연결, push하면 자동 배포 / wrangler 직접 배포) |
 | Framework preset | <None> |
+| Root directory | <비움 / 사이트가 하위 폴더면 그 폴더, 예: `web`> |
 | Build command | <`npm run build` / `sh tools/build_site.sh`> |
 | Build output directory | <`out` / `dist`> |
 | 환경 변수 | <아래 표 / 없음> |
