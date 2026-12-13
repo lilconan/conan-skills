@@ -27,13 +27,14 @@
 역할 분담: Cloudflare 가입·로그인, GitHub 앱 설치와 저장소 접근 허용(OAuth 승인)은 사용자가 한다. 그 뒤의 프로젝트 생성·빌드 설정 입력, 연결된 뒤의 설정 변경(환경 변수, 다시 배포)은 사용자가 맡기면 로그인된 Claude in Chrome으로 대신할 수 있다. 사용자가 직접 하겠다면 아래 내용을 채워서 안내한다.
 
 1. https://dash.cloudflare.com 에 가입하고 로그인한다.
-2. **Workers & Pages → Create application → Pages → Connect to Git**으로 간다(2026-11 기준). 기본 화면은 Workers를 만들게 이끌므로 "Pages" 또는 "Continue to Pages" 같은 링크를 찾는다. 생성 URL을 바로 열면 빈 화면이 나오기도 하니 메뉴로 들어간다. 버튼 이름은 자주 바뀌므로 "Pages · Connect to Git"을 목표로 찾는다. GitHub 앱(Cloudflare Workers and Pages)을 처음 설치할 때는 *Only select repositories*로 이 저장소만 허용한다.
+2. **Pages의 Git 연결 화면은 주소로 바로 연다:** `https://dash.cloudflare.com/<account-id>/pages/new/provider/github` (account-id는 로그인 뒤 주소창 `dash.cloudflare.com/<id>/workers-and-pages`에서 읽는다). 2026-12 대시보드에서 **Create application → From Git repository**는 Workers 생성(Continue with Artifacts 등)으로 이어져 Pages 프로젝트가 만들어지지 않는다. 메뉴로 갈 때는 **Workers & Pages → Create application → Pages → Connect to Git**(2026-11 기준)을 찾는다. 기본 화면은 Workers를 만들게 이끌므로 "Pages" 또는 "Continue to Pages" 같은 링크를 찾는다. 생성 URL을 바로 열면 빈 화면이 나오기도 하니 메뉴로 들어간다. 버튼 이름은 자주 바뀌므로 "Pages · Connect to Git"을 목표로 찾는다. GitHub 앱(Cloudflare Workers and Pages)을 처음 설치할 때는 *Only select repositories*로 이 저장소만 허용한다.
    - **저장소가 목록에 안 보일 때:** 앱을 예전에 다른 저장소만 허용해 설치해 둔 경우다. 사용자에게 아래 순서를 하나씩 안내한다(이 화면은 처음 보면 헷갈려하므로 "무엇을 누르는지"를 구체적으로 적는다).
      1. https://github.com/settings/installations 를 연다. 조직 저장소라면 먼저 오른쪽 위 Switch settings context에서 조직을 고른다.
      2. "Cloudflare Workers and Pages" 옆의 **Configure**를 누른다.
      3. 페이지 아래쪽 **Repository access**에서 *Only select repositories*가 선택된 상태로 **Select repositories** 드롭다운에 저장소 이름을 입력해 고른다.
      4. 초록색 **Save**를 누른다.
      5. Cloudflare 화면으로 돌아와 새로 고친다.
+     6. Claude in Chrome에서 GitHub이 로그인되어 있지 않을 수 있다(Cloudflare 로그인과 별개). 이때 1번 페이지를 열어 두고 로그인부터 사용자에게 맡긴다.
      저장소를 공개로 바꾸라고 하지 않는다. *All repositories*로 넓히는 것도 사용자가 원할 때만 한다.
 3. **프로젝트 이름**을 정한다. 주소가 `https://<프로젝트 이름>.pages.dev`가 되고 나중에 바꿀 수 없다(바꾸려면 프로젝트를 지우고 다시 만든다). 이름에는 영어 소문자·숫자·하이픈만 쓴다. 사용자가 원한 이름에 밑줄이나 대문자가 있으면 바꾼 안(예: `kmb_portfolio` → `kmb-portfolio`)을 먼저 제안한다. 기본값은 저장소 이름이지만 저장소 이름과 달라도 된다. 이미 쓰인 이름이면 다른 하위 도메인이 배정될 수 있으니(경험칙, 공식 문서에는 없음), 만든 뒤 실제 주소를 확인하고 사이트 주소와 맞춘다.
 4. 빌드 설정 표를 채운다.
