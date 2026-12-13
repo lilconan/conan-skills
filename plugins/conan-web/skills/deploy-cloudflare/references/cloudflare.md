@@ -29,7 +29,8 @@
 1. https://dash.cloudflare.com 에 가입하고 로그인한다.
 2. **Pages의 Git 연결 화면은 주소로 바로 연다:** `https://dash.cloudflare.com/<account-id>/pages/new/provider/github` (account-id는 로그인 뒤 주소창 `dash.cloudflare.com/<id>/workers-and-pages`에서 읽는다). 2026-12 대시보드에서 **Create application → From Git repository**는 Workers 생성(Continue with Artifacts 등)으로 이어져 Pages 프로젝트가 만들어지지 않는다. 메뉴로 갈 때는 **Workers & Pages → Create application → Pages → Connect to Git**(2026-11 기준)을 찾는다. 기본 화면은 Workers를 만들게 이끌므로 "Pages" 또는 "Continue to Pages" 같은 링크를 찾는다. 생성 URL을 바로 열면 빈 화면이 나오기도 하니 메뉴로 들어간다. 버튼 이름은 자주 바뀌므로 "Pages · Connect to Git"을 목표로 찾는다. GitHub 앱(Cloudflare Workers and Pages)을 처음 설치할 때는 *Only select repositories*로 이 저장소만 허용한다.
    - **저장소가 목록에 안 보일 때:** 앱을 예전에 다른 저장소만 허용해 설치해 둔 경우다. 사용자에게 아래 순서를 하나씩 안내한다(이 화면은 처음 보면 헷갈려하므로 "무엇을 누르는지"를 구체적으로 적는다).
-     1. https://github.com/settings/installations 를 연다. 조직 저장소라면 먼저 오른쪽 위 Switch settings context에서 조직을 고른다.
+     0. **가장 쉬운 길부터 안내한다:** 저장소 목록 바로 아래 문장 "If your repository is not shown, configure repository access for the **Cloudflare Pages** app on GitHub"의 파란 **Cloudflare Pages** 링크를 누르게 한다. GitHub의 앱 설정 화면(아래 3번 화면)이 바로 열린다. 2026-12 FRAMEUP에서 사용자가 settings/installations 안내만 받고 "여기서 뭘 어떻게 하라고"라고 되물었다. 안내할 때는 지금 보고 있는 화면의 어느 글자를 누르는지부터 말한다.
+     1. (링크가 안 될 때) https://github.com/settings/installations 를 연다. 조직 저장소라면 먼저 오른쪽 위 Switch settings context에서 조직을 고른다.
      2. "Cloudflare Workers and Pages" 옆의 **Configure**를 누른다.
      3. 페이지 아래쪽 **Repository access**에서 *Only select repositories*가 선택된 상태로 **Select repositories** 드롭다운에 저장소 이름을 입력해 고른다.
      4. 초록색 **Save**를 누른다.
