@@ -2,7 +2,7 @@
 name: deploy-cloudflare
 description: 브라우저에서 처리하는 정적 웹 서비스(Next.js 정적 내보내기, Astro, Vite, 빌드 없는 일반 HTML 사이트)를 GitHub 비공개 저장소와 Cloudflare Pages로 배포하고, 배포 전후를 점검하는 스킬. 배포 전 점검(정적 빌드, 파일 수·25MB 한도, 사이트 주소 환경 변수), 애드센스·GA4 준비(정책 페이지, robots·sitemap·ads.txt, 동의 기본값), 캐시 헤더(_headers), GitHub push, Cloudflare 연결(대시보드 Git 연결 또는 wrangler), 배포 후 확인(실제 주소 응답, 헤더, 서치 콘솔)까지 다룬다. 사용자가 "배포", "배포 점검", "출시", "Cloudflare", "pages.dev", "사이트 올리기", "애드센스 신청 전 점검", "_headers", "wrangler", "환경 변수 바꿨어", "Retry deployment", "공유 카드", "og 이미지", "외부 지시서", "포트폴리오 배포", "정적 HTML 올리기", "저장소가 Cloudflare에 안 보여"를 말하거나, 새 정적 사이트를 공개하려 할 때, 배포 후 사이트가 제대로 뜨는지 확인하려 할 때는 직접 언급하지 않아도 반드시 이 스킬을 쓴다.
 metadata:
-  version: 0.4.1
+  version: 0.4.2
   updated: 2026-11-22
 ---
 
@@ -58,7 +58,7 @@ metadata:
    반대 방향도 본다. 결과 폴더에 공개하지 않을 파일(`*.md`, `*.py`, `*.sh`, `.claude/`, `.DS_Store`, `reports/` 등)이 섞이지 않았는지, 소스의 공개 파일(HTML이 불러오는 JS 모듈 포함)이 결과 폴더에 모두 있는지 확인한다.
 5. **404 페이지:** 결과 폴더 **루트**에 `404.html`이 있어야 한다. 없으면 Cloudflare Pages는 사이트를 SPA로 보고, 없는 주소에도 홈을 200으로 내보낸다(soft 404, 검색엔진에 중복 페이지가 생김). 진짜 SPA가 아니면 고칠 것으로 보고한다.
 6. **다국어 사이트:** 언어가 둘 이상이거나 글로벌 대상이면 [references/i18n.md](references/i18n.md)로 주소 구조, `<html lang>`, canonical, hreflang(x-default 포함), 사이트맵 alternates, 자동 이동 금지를 점검한다.
-7. **Cloudflare처럼 띄워 보기(선택):** 결과 폴더를 확장자 없는 주소(`/about` → `about.html`)와 404(`404.html`을 404 상태로)를 흉내 내는 작은 정적 서버로 띄우고, 홈·정책·가이드·`/sitemap.xml`·`/robots.txt`·`/ads.txt`가 200, 없는 주소가 404인지 `curl`로 본다. `python3 -m http.server`는 두 가지를 흉내 내지 못하고 `.mjs`·`.wasm` 형식도 틀리게 보낼 수 있다. `_headers`는 로컬에서 적용되지 않고, 404.html이 없을 때의 SPA 대체도 흉내 내지 않는다.
+7. **Cloudflare처럼 띄워 보기:** 결과 폴더를 [scripts/serve_like_pages.py](scripts/serve_like_pages.py)로 띄운다(`python3 <skill-dir>/scripts/serve_like_pages.py dist`, 백그라운드로). 확장자 없는 주소(`/about` → `about.html`)와 404(`404.html`을 404 상태로)를 흉내 내고 `.mjs`·`.wasm` 형식도 맞게 보낸다. 홈·정책·가이드·`/sitemap.xml`·`/robots.txt`·`/ads.txt`가 200, 없는 주소가 404인지 `curl`로 본다. 그다음 **핵심 화면을 브라우저로 열어 콘솔 오류를 본다.** 라이브러리가 worker나 wasm을 자기 모듈 옆에서 찾는 경우(지도 maplibre-gl, onnxruntime 등) 개발 서버에서는 되고 빌드 결과에서만 깨진다. 창업폐업지수(2026-12)는 지도가 배포 빌드에서만 "Worker failed to load"로 비었다. `_headers`, `_redirects`, `/x.html` → `/x` 308, 404.html이 없을 때의 SPA 대체는 흉내 내지 않는다.
 8. **독립 검토:** 첫 배포 전에는 바뀐 코드를 별도 에이전트에게 검토받는다. PixelUp에서는 작성자가 놓친 "동의 기본값이 GA 컴포넌트 안에만 있음"을 이 단계가 잡았다.
 9. **25MB를 넘는 파일:** 모델이나 큰 데이터는 20MiB 단위로 나누고, 나눈 목록과 SHA-256을 manifest에 적은 뒤 브라우저에서 이어 붙이는 방식으로 해결한다(PixelUp의 `scripts/onnx/build_models.py`와 워커의 `loadModelBytes` 참고).
 

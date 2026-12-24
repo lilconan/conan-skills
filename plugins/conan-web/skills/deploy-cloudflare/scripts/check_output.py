@@ -306,6 +306,8 @@ def main() -> int:
             if not ref or skip_re.match(ref) or "{{" in ref or "${" in ref:
                 continue
             path = re.split(r"[?#]", ref, maxsplit=1)[0]
+            if not path:
+                continue  # "?q=…" points at the page itself
             if path.startswith("/cdn-cgi/"):
                 continue
             if path.startswith("/"):

@@ -30,6 +30,9 @@
 2. **Pages의 Git 연결 화면은 주소로 바로 연다:** `https://dash.cloudflare.com/<account-id>/pages/new/provider/github` (account-id는 로그인 뒤 주소창 `dash.cloudflare.com/<id>/workers-and-pages`에서 읽는다). 2026-12 대시보드에서 **Create application → From Git repository**는 Workers 생성(Continue with Artifacts 등)으로 이어져 Pages 프로젝트가 만들어지지 않는다. 메뉴로 갈 때는 **Workers & Pages → Create application → Pages → Connect to Git**(2026-11 기준)을 찾는다. 기본 화면은 Workers를 만들게 이끌므로 "Pages" 또는 "Continue to Pages" 같은 링크를 찾는다. 생성 URL을 바로 열면 빈 화면이 나오기도 하니 메뉴로 들어간다. 버튼 이름은 자주 바뀌므로 "Pages · Connect to Git"을 목표로 찾는다. GitHub 앱(Cloudflare Workers and Pages)을 처음 설치할 때는 *Only select repositories*로 이 저장소만 허용한다.
    - **저장소가 목록에 안 보일 때:** 앱을 예전에 다른 저장소만 허용해 설치해 둔 경우다. 사용자에게 아래 순서를 하나씩 안내한다(이 화면은 처음 보면 헷갈려하므로 "무엇을 누르는지"를 구체적으로 적는다).
      0. **가장 쉬운 길부터 안내한다:** 저장소 목록 바로 아래 문장 "If your repository is not shown, configure repository access for the **Cloudflare Pages** app on GitHub"의 파란 **Cloudflare Pages** 링크를 누르게 한다. GitHub의 앱 설정 화면(아래 3번 화면)이 바로 열린다. 2026-12 FRAMEUP에서 사용자가 settings/installations 안내만 받고 "여기서 뭘 어떻게 하라고"라고 되물었다. 안내할 때는 지금 보고 있는 화면의 어느 글자를 누르는지부터 말한다.
+        - 링크를 누르면 새 탭에 GitHub **Confirm access**(sudo 모드: GitHub Mobile 승인 또는 이메일 코드)가 먼저 나올 수 있다. 이 본인 확인은 사용자가 한다. 사용자는 Cloudflare 탭을 보고 있을 수 있으니 "Chrome 탭 줄에서 Confirm access 탭"이라고 위치를 말해 준다.
+        - 본인 확인 뒤 사용자가 맡기면(2026-12 창업폐업지수: "니가 못해?") 저장소 고르기와 Save는 Claude in Chrome으로 대신한다: **Select repositories** 드롭다운에 저장소 이름 입력 → 항목 클릭 → Escape → **Save**. Save 뒤 탭이 Cloudflare로 돌아가며, 원래 Cloudflare 탭의 Git 연결 주소를 다시 열면 저장소가 목록에 보인다.
+        - Claude in Chrome의 `browser_batch`에 GitHub 탭과 Cloudflare 탭 동작을 섞으면 자동 모드 분류기가 막는다. 사이트가 다른 탭은 동작을 따로 보낸다.
      1. (링크가 안 될 때) https://github.com/settings/installations 를 연다. 조직 저장소라면 먼저 오른쪽 위 Switch settings context에서 조직을 고른다.
      2. "Cloudflare Workers and Pages" 옆의 **Configure**를 누른다.
      3. 페이지 아래쪽 **Repository access**에서 *Only select repositories*가 선택된 상태로 **Select repositories** 드롭다운에 저장소 이름을 입력해 고른다.
@@ -50,7 +53,7 @@
 
    preset은 빌드 명령과 결과 폴더를 채워 주는 편의 기능일 뿐이라, None으로 두고 직접 넣어도 결과는 같다. 빌드 없는 사이트에서 빌드 명령을 비우고 출력 폴더를 `/`로 두면 저장소 전체가 공개되므로 그렇게 하지 않는다([plain-html.md](plain-html.md)).
 
-5. **Environment variables**: 프로젝트의 변수 목록으로 표를 만든다. Node로 빌드하면 최소한 `NODE_VERSION`과 사이트 주소 변수가 들어간다. 빌드 없는 사이트는 변수가 없을 수 있고, 그때는 사이트 주소가 직접 적힌 파일 목록을 `DEPLOY.md`에 남긴다. 각 변수에 "필수 / 비워도 됨 / 애드센스 심사 요청 전"을 표시한다.
+5. **Environment variables**: 프로젝트의 변수 목록으로 표를 만든다. 생성 화면에서 넣은 변수는 Production과 Preview 양쪽에 들어간다. 나중에 Settings에서 넣을 때는 두 환경이 따로이므로, `CF_PAGES=1`에서 값이 없으면 빌드를 멈추게 해 둔 변수(사이트 주소 등)는 **Preview에도** 넣는다. Preview 빌드에도 `CF_PAGES=1`이 설정되어, 빠지면 미리보기 배포만 실패한다. Node로 빌드하면 최소한 `NODE_VERSION`과 사이트 주소 변수가 들어간다. 빌드 없는 사이트는 변수가 없을 수 있고, 그때는 사이트 주소가 직접 적힌 파일 목록을 `DEPLOY.md`에 남긴다. 각 변수에 "필수 / 비워도 됨 / 애드센스 심사 요청 전"을 표시한다.
    - `NODE_VERSION`: 지원 기간 안의 LTS 메이저 버전을 쓴다. Node 20은 2026-04-30에 지원이 끝났으므로 22 이상을 쓴다. 로컬 버전(`node -v`)과 메이저가 다르면 빌드 결과가 달라질 수 있으니 맞추는 것이 좋다. 프로젝트 문서에 20이 적혀 있으면 고칠 것으로 보고한다.
    - 공개되는 값(문의 이메일, 운영자 이름)은 "사실상 필수"로 표시한다. 빠뜨리면 기본값이 공개된다.
 6. **Save and Deploy**. 첫 빌드는 몇 분 걸린다. 실패하면 빌드 로그 전체를 붙여 달라고 한다.

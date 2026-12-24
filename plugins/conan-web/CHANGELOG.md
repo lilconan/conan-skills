@@ -1,5 +1,16 @@
 # conan-web 변경 기록
 
+## 0.6.6 (2026-12-24)
+
+근거: 2026-12-24 창업폐업지수(`~/chicken-index`, Astro 7 + React, 사이트가 `web/` 하위 폴더, 한글 주소)를 처음 배포하며 겪은 문제.
+
+- `deploy-cloudflare` 0.4.2
+  - `scripts/check_output.py`: `?동=…`처럼 물음표로 시작하는 링크를 상위 폴더로 읽어 "파일 없음"으로 보고하던 오탐을 고침. 이런 링크는 현재 페이지를 가리키므로 건너뜀.
+  - `scripts/serve_like_pages.py` 추가: 결과 폴더를 Cloudflare Pages처럼(확장자 없는 주소, 404 상태, `.mjs`·`.wasm` 형식) 띄움. SKILL.md 1단계 7번을 이 스크립트와 브라우저 콘솔 확인으로 바꿈. maplibre-gl 지도가 개발 서버에서는 되고 배포 빌드에서만 "Worker failed to load"로 비던 문제를 이 단계에서 잡음.
+  - `references/astro.md`: `build.format: 'file'`·`trailingSlash: 'never'`를 쓰는 이유(기본값은 `/x` → `/x/` 308), 이때 `Astro.url.pathname`의 `.html`을 떼어 canonical을 만듦, 404에는 `noindex`. 사이트맵·robots를 엔드포인트로 직접 만드는 방법. worker를 자기 옆에서 찾는 라이브러리는 `?url`로 가져와 경로를 알려 줌.
+  - `references/cloudflare.md`: 생성 화면의 변수는 Production·Preview 양쪽에 들어가지만, 나중에 넣을 때는 Preview에도 넣어야 미리보기 빌드가 `CF_PAGES=1` 검사로 실패하지 않음. GitHub 앱 링크 뒤 Confirm access(sudo)는 사용자가 하고, 그 뒤 저장소 고르기·Save는 사용자가 맡기면 Claude in Chrome으로 대신함. 사이트가 다른 탭을 한 `browser_batch`에 섞으면 자동 모드 분류기가 막음.
+  - `references/deploy-md-template.md`: 환경 변수를 두 환경에 넣는다는 줄.
+
 ## 0.6.5 (2026-12-13)
 
 근거: 2026-12-13 FRAMEUP(`~/video_upscale`, Next.js 16, 사이트가 저장소의 `web/` 하위 폴더)을 처음 배포하며 겪은 문제.
