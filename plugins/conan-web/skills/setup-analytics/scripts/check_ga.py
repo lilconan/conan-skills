@@ -38,6 +38,8 @@ IMPORT = re.compile(
 
 
 def fetch(url: str) -> str:
+    # Non-ASCII paths (e.g. /서울/중구) must be percent-encoded for urllib; already-encoded ones stay as they are.
+    url = urllib.parse.quote(url, safe=":/?#[]@!$&'()*+,;=%")
     req = urllib.request.Request(
         url, headers={"User-Agent": UA, "Cache-Control": "no-cache"}
     )

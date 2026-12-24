@@ -1,5 +1,15 @@
 # conan-web 변경 기록
 
+## 0.6.7 (2026-12-25)
+
+근거: 2026-12-25 창업폐업지수(Astro, 한글 주소, `/검색?q=` 검색 페이지)에 GA4와 Cloudflare Web Analytics를 붙이며 겪은 일.
+
+- `setup-analytics` 0.4.4
+  - `scripts/check_ga.py`: `--path /서울/중구`처럼 한글 경로를 주면 "'ascii' codec can't encode"로 열지 못하던 문제를 고침. 주소를 퍼센트 인코딩해서 요청함(이미 인코딩된 주소는 그대로).
+  - SKILL.md 1단계: 검색 주소(`?q=`)가 있는 사이트는 웹 스트림의 데이터 수정에서 URL 쿼리 매개변수를 지움. 입력 뒤 Enter로 칩을 만들어야 저장됨.
+  - `references/cloudflare-env.md`: 측정 ID는 Production에만 넣어 미리보기 방문이 섞이지 않게 함.
+  - `references/ga4-console.md`: 스트림을 만든 뒤 뜨는 "Google 태그 설정" 창(GTM 모양 ID)은 닫고, 측정 ID는 스트림 세부정보에서 읽음.
+
 ## 0.6.6 (2026-12-24)
 
 근거: 2026-12-24 창업폐업지수(`~/chicken-index`, Astro 7 + React, 사이트가 `web/` 하위 폴더, 한글 주소)를 처음 배포하며 겪은 문제.

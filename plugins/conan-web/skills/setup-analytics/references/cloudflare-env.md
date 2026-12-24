@@ -38,3 +38,7 @@
 ## wrangler 직접 배포를 쓰는 프로젝트
 
 대시보드 환경 변수가 쓰이지 않는다. 로컬 빌드 명령 앞에 변수를 붙여 빌드하고(`NEXT_PUBLIC_GA_ID=G-… npm run build`), 사용자 승인 후 `npx wrangler pages deploy <out-or-dist> --project-name <name>`.
+
+## 측정 ID는 Production에만
+
+`SITE_URL`처럼 빌드에 꼭 필요한 값은 Preview에도 넣지만, 측정 ID는 **Production에만** 넣는다. Preview에 넣으면 `<hash>.<project>.pages.dev` 미리보기 방문이 같은 GA 속성에 섞인다. 코드가 "값이 없으면 GA를 넣지 않는" 구조여야 Preview 빌드가 멈추지 않는다(2026-12-25 창업폐업지수).
